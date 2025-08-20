@@ -8,7 +8,7 @@ import pdb
 
 
 def f(x):
-    return x**5 - x**3 + x**2 + 1
+    return x**4/4 - x**3 -x
 
 
 def derivative_def(f, x, epsilon=1e-6):
@@ -35,7 +35,6 @@ def optimize(x0, function):
         x_t = x_t_1 - derivative_def(function, x_t_1) / derivative(function, x_t_1, n=2)
         while np.sqrt(abs(x_t - x_t_1)) > 0.00000001:
             x_t_1 = x_t
-            #pdb.set_trace()
             x_t = x_t_1 - derivative_def(function, x_t_1) / derivative(
                 function, x_t_1, n=2
             )
