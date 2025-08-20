@@ -39,7 +39,7 @@ def optimize(x0, function):
                 function, x_t_1, n=2
             )
             iteration_number += 1
-    return (x_t, x_t_1, np.sqrt(x_t - x_t_1), iteration_number)
+    return [x_t, x_t_1, np.sqrt(x_t - x_t_1), iteration_number]
 
 
 
