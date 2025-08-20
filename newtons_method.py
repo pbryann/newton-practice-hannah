@@ -43,7 +43,7 @@ def optimize(x0, function):
     return (x_t, x_t_1, np.sqrt(x_t - x_t_1), iteration_number)
 
 
-newtons_method(1, f)
+
 
 
 # x_1 = x_0 - derivative_def(function,x_t_1)/derivative(f, derivative_def(function, x_t_1))
