@@ -1,5 +1,6 @@
 import numpy as np
 from scipy.misc import derivative
+import pdb
 
 # x_t = x_t_1 - f'(x_t_1)/f"(x_t_1)
 
@@ -34,6 +35,7 @@ def optimize(x0, function):
         x_t = x_t_1 - derivative_def(function, x_t_1) / derivative(function, x_t_1, n=2)
         while np.sqrt(abs(x_t - x_t_1)) > 0.00000001:
             x_t_1 = x_t
+            pdb.set_trace()
             x_t = x_t_1 - derivative_def(function, x_t_1) / derivative(
                 function, x_t_1, n=2
             )
