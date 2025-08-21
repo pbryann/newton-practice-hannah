@@ -11,7 +11,7 @@ def f(x):
     return x**4/4 - x**3 -x
 
 
-def derivative_def(f, x, epsilon=1e-6):
+def derivative_def(f, x, epsilon=1e-5):
     return (f(x + epsilon) - f(x)) / epsilon
 
 
@@ -28,18 +28,18 @@ def optimize(x0, function):
         x_t_1 = x0
         x_t = x_t_1 - derivative_def(function, x_t_1) / derivative(function, x_t_1, n=2)
         iteration_number += 1
-    if np.sqrt(x_t - x_t_1) < 0.00000001:
+    if abs(x_t - x_t_1) < 0.00000001:
         print(iteration_number, x_t)
     else:
         x_t_1 = x_t
         x_t = x_t_1 - derivative_def(function, x_t_1) / derivative(function, x_t_1, n=2)
-        while np.sqrt(abs(x_t - x_t_1)) > 0.00000001:
+        while abs(x_t - x_t_1) > 0.00000001:
             x_t_1 = x_t
             x_t = x_t_1 - derivative_def(function, x_t_1) / derivative(
                 function, x_t_1, n=2
             )
             iteration_number += 1
-    return [x_t, x_t_1, np.sqrt(x_t - x_t_1), iteration_number]
+    return [x_t, x_t_1, abs(x_t - x_t_1), iteration_number]
 
 
 
